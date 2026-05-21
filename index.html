@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cinderfox Pendant · House Cinderholde</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --ember:#c45010; --ember-bright:#d96820; --ember-glow:#e88030;
+  --rust:#7a2008; --rust-deep:#4a0e04;
+  --gold:#b08010; --gold-bright:#d4a818; --amber:#c07010;
+  --ink:#2a1608;
+  --chaos-star:#e06825;
+}
+html,body {
+  width:100%; min-height:100vh;
+  background:#030201;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+}
+.page-wrap {
+  width:100%; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:60px 20px;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, #1a0c03 0%, #080401 60%, #020100 100%);
+}
+
+/* ── SCROLL ASSEMBLY ── */
+.scroll-assembly {
+  position:relative;
+  width:700px; max-width:100%;
+  display:flex; flex-direction:column; align-items:stretch;
+}
+
+/* ── SCROLL ROLL (top & bottom) ── */
+.scroll-roll {
+  position:relative;
+  height:52px;
+  z-index:10;
+  flex-shrink:0;
+}
+.scroll-roll-top { margin-bottom:-4px; }
+.scroll-roll-bottom { margin-top:-4px; transform:scaleY(-1); }
+
+.scroll-roll svg { display:block; width:100%; height:52px; }
+
+/* ── DOCUMENT BODY ── */
+.document {
+  position:relative;
+  flex:1;
+  overflow:hidden;
+  box-shadow:
+    0 0 80px rgba(180,80,10,0.5),
+    0 0 200px rgba(120,50,5,0.25),
+    inset 0 40px 60px rgba(0,0,0,0.5),
+    inset 0 -40px 60px rgba(0,0,0,0.5);
+}
+
+/* Layered parchment — deeply aged, glowing amber core like reference */
+.parchment-bg {
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, #f5ecd4 0%, #f0e4c8 30%, #ecdfc0 60%, #e8d8b8 100%);
+}
+.parchment-bg::before { content:''; display:none; }
+.parchment-bg::after  { content:''; display:none; }
+
+/* Deep vignette — much more dramatic */
+.burn-edges {
+  position:absolute; inset:0; pointer-events:none; z-index:3;
+  background: radial-gradient(ellipse 95% 90% at 50% 50%, transparent 55%, rgba(180,140,60,0.12) 80%, rgba(140,100,30,0.22) 100%);
+}
+
+/* Stars canvas */
+#starCanvas { position:absolute; inset:0; z-index:2; pointer-events:none; }
+
+/* Embers */
+.embers-wrap { position:absolute; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+.ember-particle {
+  position:absolute; border-radius:50%;
+  background:var(--ember-glow); box-shadow:0 0 3px var(--ember-bright);
+  animation:emberFloat linear infinite; opacity:0;
+}
+@keyframes emberFloat {
+  0%   { opacity:0; transform:translateY(0) translateX(0) scale(1); }
+  8%   { opacity:0.9; }
+  75%  { opacity:0.25; }
+  100% { opacity:0; transform:translateY(-120px) translateX(var(--drift)) scale(0.1); }
+}
+
+/* Border frame */
+.border-frame { position:absolute; inset:12px; pointer-events:none; z-index:6; }
+
+/* Doc inner */
+.doc-inner { position:relative; z-index:5; padding:50px 62px 50px; }
+
+/* ── ADDRESSEE ── */
+.addressee { text-align:center; margin-bottom:22px; }
+.addressee-label { font-family:'Cinzel',serif; font-size:0.57rem; letter-spacing:0.42em; color:var(--rust); text-transform:uppercase; opacity:0.7; margin-bottom:5px; }
+.addressee-name  { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.65rem; color:#3a1206; letter-spacing:0.05em; font-weight:500; }
+
+/* ── PENDANT CORD ── */
+.pendant-wrap { text-align:center; margin:0 0 18px; }
+
+/* ── CHAOS STAR — matches Atlas style ── */
+.chaos-star-pendant {
+  display:inline-block;
+  font-size:3.2rem;
+  color:var(--chaos-star);
+  filter:
+    drop-shadow(0 0 10px rgba(220,120,30,0.95))
+    drop-shadow(0 0 25px rgba(190,80,15,0.65))
+    drop-shadow(0 0 50px rgba(160,55,8,0.4));
+  animation:starRotate 20s linear infinite, starPulse 3.5s ease-in-out infinite alternate;
+  line-height:1;
+  position:relative;
+  z-index:2;
+}
+@keyframes starRotate { from{transform:rotate(0deg);}  to{transform:rotate(360deg);} }
+@keyframes starPulse  {
+  from { filter:drop-shadow(0 0 8px rgba(220,120,30,0.9)) drop-shadow(0 0 20px rgba(190,80,15,0.55)) drop-shadow(0 0 40px rgba(160,55,8,0.35)); }
+  to   { filter:drop-shadow(0 0 16px rgba(240,150,40,1.0)) drop-shadow(0 0 36px rgba(210,100,20,0.8)) drop-shadow(0 0 70px rgba(180,65,10,0.55)); }
+}
+
+.star-glow-aura {
+  display:inline-block; position:relative;
+}
+.star-glow-aura::before {
+  content:'';
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:80px; height:80px;
+  border-radius:50%;
+  background:radial-gradient(ellipse, rgba(220,120,30,0.25) 0%, rgba(180,70,10,0.1) 45%, transparent 70%);
+  animation:auraBreath 3.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes auraBreath {
+  from { opacity:0.6; transform:translate(-50%,-50%) scale(0.9); }
+  to   { opacity:1;   transform:translate(-50%,-50%) scale(1.15); }
+}
+
+/* ── HEADER ── */
+.doc-header { text-align:center; margin-bottom:26px; }
+.doc-title { font-family:'Cinzel Decorative',serif; font-size:2.0rem; font-weight:700; color:#3a1206; letter-spacing:0.06em; line-height:1.2; text-shadow:0 1px 3px rgba(40,10,2,0.3); margin-bottom:8px; }
+.doc-subtitle { font-family:'Cinzel',serif; font-size:1.05rem; letter-spacing:0.3em; color:var(--ember); text-transform:uppercase; opacity:0.85; margin-bottom:10px; }
+.header-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:8px 0; }
+.hdl { height:1px; width:85px; background:linear-gradient(to right,transparent,var(--amber)); }
+.hdr { height:1px; width:85px; background:linear-gradient(to left,transparent,var(--amber)); }
+.h-sigil { color:var(--ember); font-size:0.78rem; opacity:0.72; }
+
+/* ── BODY ── */
+.doc-body { position:relative; }
+.fox-ghost { position:absolute; top:46%; left:50%; transform:translate(-50%,-50%); width:270px; height:270px; opacity:0.035; pointer-events:none; }
+
+.lore-block { margin-bottom:18px; }
+.lore-text { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:500; line-height:1.88; color:#1e0e04; text-align:center; letter-spacing:0.01em; }
+.ember-word { color:var(--ember); font-style:italic; }
+
+.section-break { display:flex; align-items:center; justify-content:center; gap:10px; margin:18px 0; opacity:0.65; }
+.sbl { height:1px; width:50px; background:linear-gradient(to right,transparent,rgba(140,90,20,0.5)); }
+.sbr { height:1px; width:50px; background:linear-gradient(to left,transparent,rgba(140,90,20,0.5)); }
+.sbd { width:4px; height:4px; border-radius:50%; background:var(--amber); }
+
+/* ── GIFTING ── */
+.gifting-line { text-align:center; margin:22px 0 16px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--rust); line-height:1.75; padding:0 12px; }
+
+/* ── BLESSING ── */
+.blessing-wrap { margin-top:22px; text-align:center; }
+.blessing-divider { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:16px; }
+.bdl { height:1px; width:85px; background:linear-gradient(to right,transparent,var(--amber)); }
+.bdr { height:1px; width:85px; background:linear-gradient(to left,transparent,var(--amber)); }
+.b-sigil { font-size:0.95rem; color:var(--ember-bright); animation:sigilPulse 4s ease-in-out infinite; }
+@keyframes sigilPulse { 0%,100%{opacity:0.6;text-shadow:0 0 8px rgba(190,70,15,0.4);}50%{opacity:1;text-shadow:0 0 20px rgba(215,95,25,0.8);} }
+.blessing-text { font-family:'Great Vibes',cursive; font-size:1.9rem; color:var(--rust-deep); line-height:2.0; animation:blessGlow 4s ease-in-out infinite alternate; }
+@keyframes blessGlow { from{text-shadow:0 0 8px rgba(190,70,15,0.1);}to{text-shadow:0 0 20px rgba(210,80,15,0.3);} }
+
+/* ── SIGNATURE ── */
+.signature-wrap { text-align:center; margin-top:16px; }
+.sig-dash { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.88rem; color:var(--rust); opacity:0.62; margin-right:3px; }
+.signature { font-family:'Great Vibes',cursive; font-size:2.4rem; color:var(--rust-deep); opacity:0.8; }
+
+/* ── ARTIFACT NOTES ── */
+.artifact-notes { display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin-top:26px; padding-top:13px; border-top:1px solid rgba(100,40,6,0.22); }
+.artifact-note { text-align:center; }
+.note-label { font-family:'Cinzel',serif; font-size:0.58rem; letter-spacing:0.32em; color:var(--rust); text-transform:uppercase; opacity:0.6; display:block; margin-bottom:3px; }
+.note-value  { font-family:'Cormorant Garamond',serif; font-size:0.82rem; font-style:italic; color:var(--ink); opacity:0.68; }
+
+/* Easter eggs */
+.hidden-m     { position:absolute; bottom:14px; right:18px; font-family:'Great Vibes',cursive; font-size:0.78rem; color:var(--rust-deep); opacity:0.08; z-index:7; pointer-events:none; }
+.hidden-tally { position:absolute; top:16px; left:18px; font-family:'Cormorant Garamond',serif; font-size:0.52rem; color:var(--rust-deep); opacity:0.08; letter-spacing:0.15em; z-index:7; pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<div class="scroll-assembly">
+
+  <!-- ══ TOP TORN PAPER EDGE ══ -->
+  <div style="position:relative; z-index:10; margin-bottom:-2px; line-height:0; flex-shrink:0;">
+    <svg viewBox="0 0 700 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:48px;">
+      <defs>
+        <linearGradient id="ptop" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%"   stop-color="#080401"/>
+          <stop offset="100%" stop-color="#ecdfc0"/>
+        </linearGradient>
+      </defs>
+      <!-- Background fill above tear -->
+      <rect x="0" y="0" width="700" height="48" fill="#080401"/>
+      <!-- Torn paper shape — irregular ragged bottom edge matching parchment -->
+      <path d="M0,48 L0,22
+        Q12,18 18,24 Q22,28 28,20 Q32,14 38,22
+        Q44,28 50,18 Q54,10 60,20
+        Q66,28 74,16 Q78,8  84,18
+        Q90,26 98,14 Q102,6 108,16
+        Q114,24 122,12 Q126,4 132,14
+        Q138,22 148,10 Q154,4 160,14
+        Q166,22 174,12 Q180,6 186,16
+        Q192,24 200,12 Q206,4 212,16
+        Q218,26 228,14 Q232,6 238,16
+        Q244,26 252,14 Q258,6 264,18
+        Q270,28 280,16 Q284,8 290,18
+        Q296,26 306,14 Q312,6 318,16
+        Q324,26 332,14 Q338,6 344,18
+        Q350,28 360,16 Q364,8 370,18
+        Q378,28 388,14 Q394,4 400,16
+        Q406,26 416,12 Q420,4 426,14
+        Q434,24 444,10 Q448,2 454,12
+        Q460,22 470,10 Q476,4 482,14
+        Q488,24 498,12 Q504,4 510,14
+        Q516,24 526,12 Q532,4 538,16
+        Q544,26 554,14 Q560,6 566,18
+        Q572,28 582,16 Q586,8 592,18
+        Q598,28 608,16 Q614,6 620,18
+        Q626,28 636,16 Q640,8 648,20
+        Q654,28 662,18 Q668,10 674,20
+        Q678,26 688,16 Q694,8 700,18
+        L700,48 Z"
+        fill="url(#ptop)"/>
+      <!-- Curl shadow line -->
+      <path d="M0,22
+        Q12,18 18,24 Q22,28 28,20 Q32,14 38,22
+        Q44,28 50,18 Q54,10 60,20
+        Q66,28 74,16 Q78,8  84,18
+        Q90,26 98,14 Q102,6 108,16
+        Q114,24 122,12 Q126,4 132,14
+        Q138,22 148,10 Q154,4 160,14
+        Q166,22 174,12 Q180,6 186,16
+        Q192,24 200,12 Q206,4 212,16
+        Q218,26 228,14 Q232,6 238,16
+        Q244,26 252,14 Q258,6 264,18
+        Q270,28 280,16 Q284,8 290,18
+        Q296,26 306,14 Q312,6 318,16
+        Q324,26 332,14 Q338,6 344,18
+        Q350,28 360,16 Q364,8 370,18
+        Q378,28 388,14 Q394,4 400,16
+        Q406,26 416,12 Q420,4 426,14
+        Q434,24 444,10 Q448,2 454,12
+        Q460,22 470,10 Q476,4 482,14
+        Q488,24 498,12 Q504,4 510,14
+        Q516,24 526,12 Q532,4 538,16
+        Q544,26 554,14 Q560,6 566,18
+        Q572,28 582,16 Q586,8 592,18
+        Q598,28 608,16 Q614,6 620,18
+        Q626,28 636,16 Q640,8 648,20
+        Q654,28 662,18 Q668,10 674,20
+        Q678,26 688,16 Q694,8 700,18"
+        stroke="rgba(60,25,4,0.55)" stroke-width="1.2" fill="none"/>
+      <!-- Second shadow for depth -->
+      <path d="M0,24
+        Q12,20 18,26 Q22,30 28,22 Q32,16 38,24
+        Q44,30 50,20 Q54,12 60,22
+        Q66,30 74,18 Q78,10 84,20
+        Q90,28 98,16 Q102,8 108,18
+        Q114,26 122,14 Q126,6 132,16
+        Q140,24 150,12 Q156,6 162,16
+        Q168,24 176,14 Q182,8 188,18
+        Q194,26 202,14 Q208,6 214,18
+        Q220,28 230,16 Q234,8 240,18
+        Q246,28 254,16 Q260,8 266,20
+        Q272,30 282,18 Q286,10 292,20
+        Q298,28 308,16 Q314,8 320,18
+        Q326,28 334,16 Q340,8 346,20
+        Q352,30 362,18 Q366,10 372,20
+        Q380,30 390,16 Q396,6 402,18
+        Q408,28 418,14 Q422,6 428,16
+        Q436,26 446,12 Q450,4 456,14
+        Q462,24 472,12 Q478,6 484,16
+        Q490,26 500,14 Q506,6 512,16
+        Q518,26 528,14 Q534,6 540,18
+        Q546,28 556,16 Q562,8 568,20
+        Q574,30 584,18 Q588,10 594,20
+        Q600,30 610,18 Q616,8 622,20
+        Q628,30 638,18 Q642,10 650,22
+        Q656,30 664,20 Q670,12 676,22
+        Q680,28 690,18 Q696,10 700,20"
+        stroke="rgba(40,15,2,0.3)" stroke-width="0.7" fill="none"/>
+    </svg>
+  </div>
+
+    <!-- ══ DOCUMENT PARCHMENT ══ -->
+  <div class="document">
+    <div class="parchment-bg"></div>
+    <div class="burn-edges"></div>
+    <canvas id="starCanvas"></canvas>
+    <div class="embers-wrap" id="embers"></div>
+
+
+
+    <!-- Easter eggs -->
+    <div class="hidden-m">M</div>
+    <div class="hidden-tally">| | | | &nbsp; | | | | &nbsp; |</div>
+
+    <div class="doc-inner">
+      <!-- Addressee -->
+      <div class="addressee">
+        <div class="addressee-label">Presented to</div>
+        <div class="addressee-name">The Flame-Tailed Corsair of The Orange House</div>
+      </div>
+
+      <!-- Cord + Chaos Star -->
+      <div class="pendant-wrap">
+        <svg width="10" height="44" viewBox="0 0 10 44" style="display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#161616"/>
+              <stop offset="35%" stop-color="#343434"/>
+              <stop offset="65%" stop-color="#3e3e3e"/>
+              <stop offset="100%" stop-color="#1c1c1c"/>
+            </linearGradient>
+          </defs>
+          <rect width="10" height="44" rx="3" fill="url(#cg)"/>
+          <path d="M3,0 Q8,5.5 3,11 Q8,16.5 3,22 Q8,27.5 3,33 Q8,38.5 3,44" stroke="#505050" stroke-width="1.4" fill="none" opacity="0.4"/>
+          <path d="M7,0 Q2,5.5 7,11 Q2,16.5 7,22 Q2,27.5 7,33 Q2,38.5 7,44" stroke="#0e0e0e" stroke-width="1.4" fill="none" opacity="0.35"/>
+        </svg>
+        <div class="star-glow-aura">
+          <span class="chaos-star-pendant">✸</span>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="doc-header">
+        <div class="doc-title">The Cinderfox Pendant</div>
+        <div class="doc-subtitle">A Relic of House Cinderholde</div>
+        <div class="header-divider">
+          <div class="hdl"></div>
+          <span class="h-sigil">✸</span>
+          <div class="hdr"></div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="doc-body">
+        <svg class="fox-ghost" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" fill="#6a3010">
+        <!-- Tricorn pirate hat -->
+        <!-- Brim -->
+        <ellipse cx="150" cy="200" rx="115" ry="22"/>
+        <!-- Hat body -->
+        <path d="M60,200 Q55,160 80,130 Q100,105 150,95 Q200,105 220,130 Q245,160 240,200 Z"/>
+        <!-- Left tricorn point -->
+        <path d="M60,200 Q30,195 18,170 Q10,148 35,140 Q55,135 80,145 Q65,165 60,200"/>
+        <!-- Right tricorn point -->
+        <path d="M240,200 Q270,195 282,170 Q290,148 265,140 Q245,135 220,145 Q235,165 240,200"/>
+        <!-- Top center peak -->
+        <path d="M110,100 Q150,60 190,100 Q170,95 150,95 Q130,95 110,100"/>
+        <!-- Hat band -->
+        <rect x="75" y="175" width="150" height="12" rx="3" fill="rgba(40,15,4,0.4)"/>
+        <!-- Buckle on band -->
+        <rect x="138" y="176" width="24" height="10" rx="2" fill="none" stroke="rgba(180,130,30,0.5)" stroke-width="2"/>
+        <rect x="143" y="179" width="14" height="4" rx="1" fill="rgba(180,130,30,0.3)"/>
+        <!-- Skull hint on hat -->
+        <circle cx="150" cy="148" r="12" fill="rgba(40,15,4,0.2)"/>
+        <ellipse cx="150" cy="156" rx="9" ry="5" fill="rgba(40,15,4,0.15)"/>
+        <circle cx="146" cy="145" r="2.5" fill="rgba(40,15,4,0.3)"/>
+        <circle cx="154" cy="145" r="2.5" fill="rgba(40,15,4,0.3)"/>
+        <path d="M143,152 Q150,155 157,152" stroke="rgba(40,15,4,0.25)" stroke-width="1.5" fill="none"/>
+        <!-- Nine small fox tails fanning below brim (nod to the nine tails) -->
+        <g opacity="0.5">
+          <path d="M75,218 Q55,240 48,260 Q60,248 72,245 Q78,232 75,218"/>
+          <path d="M95,220 Q80,244 76,265 Q88,252 98,250 Q102,236 95,220"/>
+          <path d="M115,222 Q105,248 103,268 Q114,255 124,254 Q126,240 115,222"/>
+          <path d="M135,223 Q128,250 128,270 Q138,258 148,258 Q149,243 135,223"/>
+          <path d="M150,223 Q148,252 150,272 Q158,260 165,258 Q164,243 150,223"/>
+          <path d="M165,223 Q168,250 172,270 Q180,258 188,258 Q187,243 165,223"/>
+          <path d="M182,222 Q190,248 196,268 Q202,255 210,252 Q207,238 182,222"/>
+          <path d="M202,220 Q214,244 222,265 Q226,252 234,248 Q229,234 202,220"/>
+          <path d="M222,218 Q238,240 248,260 Q252,246 260,242 Q253,228 222,218"/>
+        </g>
+      </svg>
+
+        <div class="lore-block">
+          <p class="lore-text">Forged in the laughing fires of House Cinderholde,<br>the Cinderfox Pendant is said to appear only to those<br>whose spirits carry both <span class="ember-word">warmth</span> and <span class="ember-word">wildness</span>.</p>
+        </div>
+        <div class="section-break"><div class="sbl"></div><div class="sbd"></div><div class="sbr"></div></div>
+        <div class="lore-block">
+          <p class="lore-text">At its center rests a stone of red carnelian —<br><span class="ember-word">ember-hearted crystal</span>, long associated with courage,<br>vitality, creativity, and the sacred fire of becoming.<br><br>In many places, it is carried by travelers,<br>threshold-walkers, and those standing<br>on the edge of transformation.</p>
+        </div>
+        <div class="section-break"><div class="sbl"></div><div class="sbd"></div><div class="sbr"></div></div>
+        <div class="lore-block">
+          <p class="lore-text">The fox itself is an ancient symbol of transformation,<br>cleverness, joy, survival, and sacred mischief in many Realms.</p>
+        </div>
+        <div class="lore-block" style="margin-top:16px;">
+          <p class="lore-text">Its nine tails represent the many versions of a soul<br>that must be shed, survived, or rediscovered<br>along the journey of becoming.</p>
+        </div>
+        <div class="lore-block" style="margin-top:16px;">
+          <p class="lore-text">By the ninth tail, the fox is no longer bound<br>to a single path or world.<br>It becomes a walker of thresholds…<br>a keeper of hidden doors and impossible roads.</p>
+        </div>
+        <div class="section-break"><div class="sbl"></div><div class="sbd"></div><div class="sbr"></div></div>
+        <div class="lore-block">
+          <p class="lore-text">Some say the pendant grows warm when its wearer<br>approaches a life-changing moment.<br>Others claim it protects the heart<br>from losing its wonder.</p>
+        </div>
+        <div class="section-break"><div class="sbl"></div><div class="sbd"></div><div class="sbr"></div></div>
+        <div class="lore-block">
+          <p class="lore-text">In Realm tradition, a Cinderfox Pendant is never chosen by accident.<br>It is given when the Realm recognizes someone<br>carrying the <span class="ember-word">spark of becoming</span> within them.</p>
+        </div>
+      </div>
+
+      <div class="gifting-line">
+        This pendant was gifted to you by Mömther herself,<br>as both a blessing and a reminder:
+      </div>
+
+      <div class="blessing-wrap">
+        <div class="blessing-divider">
+          <div class="bdl"></div><span class="b-sigil">✸</span><div class="bdr"></div>
+        </div>
+        <div class="blessing-text">
+          May your harbors be warm and your stars unwavering,<br>
+          May the tides carry wonder wherever you roam…<br>
+          And may you never lose the magic of becoming.
+        </div>
+      </div>
+
+      <div class="signature-wrap">
+        <span class="sig-dash">— </span><span class="signature">Mömther</span>
+      </div>
+
+      <div class="artifact-notes">
+        <div class="artifact-note"><span class="note-label">House Alignment</span><span class="note-value">Cinderholde</span></div>
+        <div class="artifact-note"><span class="note-label">Classification</span><span class="note-value">Threshold Relic</span></div>
+        <div class="artifact-note"><span class="note-label">Stone</span><span class="note-value">Red Carnelian</span></div>
+        <div class="artifact-note"><span class="note-label">Status</span><span class="note-value">Bonded · Gifted by Mömther</span></div>
+      </div>
+    </div>
+  </div><!-- /document -->
+
+  <!-- ══ BOTTOM TORN PAPER EDGE ══ -->
+  <div style="position:relative; z-index:10; margin-top:-2px; line-height:0; flex-shrink:0;">
+    <svg viewBox="0 0 700 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:48px;">
+      <defs>
+        <linearGradient id="pbot" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%"   stop-color="#080401"/>
+          <stop offset="100%" stop-color="#e8d8b8"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="700" height="48" fill="#080401"/>
+      <path d="M0,0 L0,26
+        Q10,30 16,22 Q20,16 26,24 Q32,32 40,20
+        Q46,10 52,22 Q58,32 66,20
+        Q72,10 78,22 Q84,32 94,18
+        Q100,8 106,20 Q112,30 122,16
+        Q128,6 134,18 Q140,28 150,14
+        Q156,4 162,16 Q168,26 178,12
+        Q184,2 190,14 Q196,24 206,10
+        Q212,0 218,12 Q224,22 234,8
+        Q240,0 246,12 Q252,22 262,8
+        Q268,0 274,12 Q280,24 292,10
+        Q298,0 304,14 Q310,26 322,12
+        Q328,2 334,14 Q340,26 352,12
+        Q358,2 364,14 Q370,26 382,12
+        Q388,2 394,16 Q400,28 412,14
+        Q418,4 424,16 Q430,28 442,14
+        Q448,4 454,18 Q460,30 472,16
+        Q478,6 484,18 Q490,30 502,16
+        Q508,4 514,18 Q520,30 532,16
+        Q538,4 544,18 Q550,28 562,14
+        Q568,4 574,16 Q580,26 592,12
+        Q598,2 604,14 Q610,24 622,10
+        Q628,0 634,12 Q640,24 652,10
+        Q658,0 664,14 Q670,26 682,14
+        Q688,6 694,18 Q698,26 700,20
+        L700,48 L0,48 Z"
+        fill="url(#pbot)"/>
+      <path d="M0,26
+        Q10,30 16,22 Q20,16 26,24 Q32,32 40,20
+        Q46,10 52,22 Q58,32 66,20
+        Q72,10 78,22 Q84,32 94,18
+        Q100,8 106,20 Q112,30 122,16
+        Q128,6 134,18 Q140,28 150,14
+        Q156,4 162,16 Q168,26 178,12
+        Q184,2 190,14 Q196,24 206,10
+        Q212,0 218,12 Q224,22 234,8
+        Q240,0 246,12 Q252,22 262,8
+        Q268,0 274,12 Q280,24 292,10
+        Q298,0 304,14 Q310,26 322,12
+        Q328,2 334,14 Q340,26 352,12
+        Q358,2 364,14 Q370,26 382,12
+        Q388,2 394,16 Q400,28 412,14
+        Q418,4 424,16 Q430,28 442,14
+        Q448,4 454,18 Q460,30 472,16
+        Q478,6 484,18 Q490,30 502,16
+        Q508,4 514,18 Q520,30 532,16
+        Q538,4 544,18 Q550,28 562,14
+        Q568,4 574,16 Q580,26 592,12
+        Q598,2 604,14 Q610,24 622,10
+        Q628,0 634,12 Q640,24 652,10
+        Q658,0 664,14 Q670,26 682,14
+        Q688,6 694,18 Q698,26 700,20"
+        stroke="rgba(55,20,3,0.55)" stroke-width="1.2" fill="none"/>
+      <path d="M0,24 Q10,28 16,20 Q20,14 26,22 Q32,30 40,18 Q46,8 52,20 Q58,30 66,18 Q72,8 78,20 Q84,30 94,16 Q100,6 106,18 Q112,28 122,14 Q128,4 134,16 Q140,26 150,12 Q156,2 162,14 Q168,24 178,10 Q184,0 190,12 Q196,22 206,8 Q212,-2 218,10 Q224,20 234,6 Q240,-2 246,10 Q252,20 262,6 Q268,-2 274,10 Q280,22 292,8 Q298,-2 304,12 Q310,24 322,10 Q328,0 334,12 Q340,24 352,10 Q358,0 364,12 Q370,24 382,10 Q388,0 394,14 Q400,26 412,12 Q418,2 424,14 Q430,26 442,12 Q448,2 454,16 Q460,28 472,14 Q478,4 484,16 Q490,28 502,14 Q508,2 514,16 Q520,28 532,14 Q538,2 544,16 Q550,26 562,12 Q568,2 574,14 Q580,24 592,10 Q598,0 604,12 Q610,22 622,8 Q628,-2 634,10 Q640,22 652,8 Q658,-2 664,12 Q670,24 682,12 Q688,4 694,16 Q698,24 700,18"
+        stroke="rgba(35,12,2,0.28)" stroke-width="0.7" fill="none"/>
+    </svg>
+  </div>
+
+</div><!-- /scroll-assembly -->
+</div><!-- /scroll-assembly -->
+</div><!-- /page-wrap -->
+
+<script>
+// ── STARS ──
+const canvas = document.getElementById('starCanvas');
+const docEl  = canvas.parentElement;
+function resize() { canvas.width = docEl.offsetWidth; canvas.height = docEl.offsetHeight; }
+resize();
+window.addEventListener('resize', resize);
+const ctx = canvas.getContext('2d');
+
+const stars = [];
+for (let i = 0; i < 130; i++) {
+  stars.push({
+    x: Math.random(), y: Math.random(),
+    size: Math.random() * 1.6 + 0.3,
+    type: Math.random() > 0.82 ? 'cross' : 'dot',
+    glow: Math.random() > 0.65,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.35 + Math.random() * 0.9,
+    opacity: 0.12 + Math.random() * 0.42,
+  });
+}
+
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  t += 0.01;
+  stars.forEach(s => {
+    const x   = s.x * canvas.width;
+    const y   = s.y * canvas.height;
+    const osc = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
+    const op  = s.opacity * (0.5 + 0.5 * osc);
+    const sz  = s.size * (0.88 + 0.12 * osc);
+
+    if (s.glow) {
+      const g = ctx.createRadialGradient(x,y,0,x,y,sz*6);
+      g.addColorStop(0,   `rgba(150,90,15,${op*0.55})`);
+      g.addColorStop(0.4, `rgba(130,70,10,${op*0.2})`);
+      g.addColorStop(1,   'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x,y,sz*6,0,Math.PI*2); ctx.fill();
+    }
+
+    if (s.type === 'cross') {
+      const arm  = sz * 3.2;
+      const diag = arm * 0.45;
+      ctx.strokeStyle = `rgba(160,100,20,${op})`;
+      ctx.lineWidth   = sz * 0.65; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x-arm,y); ctx.lineTo(x+arm,y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x,y-arm); ctx.lineTo(x,y+arm); ctx.stroke();
+      ctx.lineWidth   = sz * 0.28;
+      ctx.strokeStyle = `rgba(160,100,20,${op*0.55})`;
+      ctx.beginPath(); ctx.moveTo(x-diag,y-diag); ctx.lineTo(x+diag,y+diag); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x+diag,y-diag); ctx.lineTo(x-diag,y+diag); ctx.stroke();
+    } else {
+      ctx.fillStyle = `rgba(160,100,20,${op})`;
+      ctx.beginPath(); ctx.arc(x,y,sz,0,Math.PI*2); ctx.fill();
+    }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// ── EMBERS ──
+const ew = document.getElementById('embers');
+function spawnEmber() {
+  const e   = document.createElement('div');
+  e.className = 'ember-particle';
+  const sz  = Math.random() > 0.55 ? 3 : 2;
+  const dur = 5 + Math.random() * 7;
+  const del = Math.random() * 5;
+  const dr  = (Math.random()-0.5)*60;
+  e.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*50}%;width:${sz}px;height:${sz}px;animation-duration:${dur}s;animation-delay:${del}s;--drift:${dr}px;`;
+  ew.appendChild(e);
+  setTimeout(()=>e.remove(),(dur+del)*1000);
+}
+setInterval(spawnEmber, 650);
+for (let i=0;i<12;i++) spawnEmber();
+</script>
+</body>
+</html>
